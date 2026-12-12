@@ -26,6 +26,7 @@ public:
     sf::Vector2f screenToWorld(sf::Vector2i screenPoint) const;
     sf::Vector2f center() const;
     sf::Vector2f viewSize() const;
+    float zoom() const;
 
 private:
     float worldUnitsPerPixelAtMinZoom() const;

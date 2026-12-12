@@ -75,6 +75,11 @@ sf::Vector2f Camera::viewSize() const
     return windowSize_ * (worldUnitsPerPixelAtMinZoom() / zoom_);
 }
 
+float Camera::zoom() const
+{
+    return zoom_;
+}
+
 // How many world units one screen pixel covers when the whole map is visible.
 float Camera::worldUnitsPerPixelAtMinZoom() const
 {

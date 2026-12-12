@@ -59,6 +59,13 @@ Continent MapController::selected() const
     return selected_;
 }
 
+std::optional<MapClick> MapController::takeClick()
+{
+    const std::optional<MapClick> click = pendingClick_;
+    pendingClick_.reset();
+    return click;
+}
+
 void MapController::onWheelScrolled(const sf::Event::MouseWheelScrolled& wheel)
 {
     const float factor = wheel.delta > 0.f ? kZoomStep : 1.f / kZoomStep;
@@ -85,7 +92,11 @@ void MapController::onMouseReleased(const sf::Event::MouseButtonReleased& releas
     const bool wasClick = mode_ == PointerMode::LeftPressed && released.button == sf::Mouse::Button::Left;
     if (wasClick)
     {
-        toggleSelection(continentUnderMouse());
+        const Continent continent = continentUnderMouse();
+        if (continent != Continent::None)
+        {
+            pendingClick_ = MapClick{ continent, camera_.screenToWorld(mousePosition_) };
+        }
     }
 
     mode_ = PointerMode::Idle;

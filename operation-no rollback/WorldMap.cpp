@@ -3,6 +3,8 @@
 #include <SFML/Graphics/RenderStates.hpp>
 #include <SFML/Graphics/Sprite.hpp>
 
+#include <cmath>
+#include <cstdint>
 #include <iostream>
 
 namespace
@@ -23,6 +25,30 @@ namespace
             gl_FragColor = texture2D(palette, paletteCoordinate);
         }
     )";
+
+    // Standard "source over" blending of two colors that are not premultiplied by alpha.
+    sf::Color blendOver(sf::Color top, sf::Color bottom)
+    {
+        const float topAlpha = static_cast<float>(top.a) / 255.f;
+        const float bottomAlpha = static_cast<float>(bottom.a) / 255.f;
+        const float resultAlpha = topAlpha + bottomAlpha * (1.f - topAlpha);
+        if (resultAlpha <= 0.f)
+        {
+            return sf::Color::Transparent;
+        }
+
+        const auto mixChannel = [&](std::uint8_t topChannel, std::uint8_t bottomChannel)
+        {
+            const float topShare = static_cast<float>(topChannel) * topAlpha;
+            const float bottomShare = static_cast<float>(bottomChannel) * bottomAlpha * (1.f - topAlpha);
+            return static_cast<std::uint8_t>(std::lround((topShare + bottomShare) / resultAlpha));
+        };
+
+        return sf::Color(mixChannel(top.r, bottom.r),
+                         mixChannel(top.g, bottom.g),
+                         mixChannel(top.b, bottom.b),
+                         static_cast<std::uint8_t>(std::lround(resultAlpha * 255.f)));
+    }
 
     void reportLoadFailure(const std::filesystem::path& file)
     {
@@ -92,14 +118,15 @@ void WorldMap::clearTints()
     }
 }
 
-void WorldMap::setTint(Continent continent, sf::Color color)
+void WorldMap::addTint(Continent continent, sf::Color color)
 {
     if (continent == Continent::None)
     {
         return;
     }
 
-    paletteImage_.setPixel(sf::Vector2u(static_cast<unsigned>(continent), 0u), color);
+    const sf::Vector2u slot(static_cast<unsigned>(continent), 0u);
+    paletteImage_.setPixel(slot, blendOver(color, paletteImage_.getPixel(slot)));
 }
 
 void WorldMap::draw(sf::RenderTarget& target)

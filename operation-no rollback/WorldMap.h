@@ -29,7 +29,8 @@ public:
     Continent continentAt(sf::Vector2f worldPoint) const;
 
     void clearTints();
-    void setTint(Continent continent, sf::Color color);
+    // Blends the color over whatever tint the continent already has, so several effects can stack.
+    void addTint(Continent continent, sf::Color color);
 
     void draw(sf::RenderTarget& target);
 

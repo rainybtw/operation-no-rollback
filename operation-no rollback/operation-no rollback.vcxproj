@@ -18,6 +18,36 @@
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Camera.cpp" />
+    <ClCompile Include="CityDots.cpp" />
+    <ClCompile Include="Csv.cpp" />
+    <ClCompile Include="GameClock.cpp" />
+    <ClCompile Include="Glow.cpp" />
+    <ClCompile Include="Hud.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="MapController.cpp" />
+    <ClCompile Include="Simulation.cpp" />
+    <ClCompile Include="SpreadPulses.cpp" />
+    <ClCompile Include="SpreadView.cpp" />
+    <ClCompile Include="WorldMap.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Camera.h" />
+    <ClInclude Include="CityDots.h" />
+    <ClInclude Include="Continent.h" />
+    <ClInclude Include="Csv.h" />
+    <ClInclude Include="GameClock.h" />
+    <ClInclude Include="Glow.h" />
+    <ClInclude Include="Hud.h" />
+    <ClInclude Include="MapController.h" />
+    <ClInclude Include="MapScale.h" />
+    <ClInclude Include="Simulation.h" />
+    <ClInclude Include="SpreadEvent.h" />
+    <ClInclude Include="SpreadPulses.h" />
+    <ClInclude Include="SpreadView.h" />
+    <ClInclude Include="WorldMap.h" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
@@ -138,15 +168,6 @@
       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
   </ItemDefinitionGroup>
-  <ItemGroup>
-    <ClCompile Include="Camera.cpp" />
-    <ClCompile Include="MapController.cpp" />
-    <ClCompile Include="operation-no rollback.cpp" />
-    <ClCompile Include="WorldMap.cpp" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="Camera.h" />
-  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
